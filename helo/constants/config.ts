@@ -38,7 +38,7 @@ export const getApiBaseUrl = (): string => {
   if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
 
   // In Replit, use the public domain ALWAYS for backend calls
-  const replitDomain = process.env.REPLIT_DEV_DOMAIN || '279715a2-d93e-4035-87a5-4c34ba601419-00-9khslj3a2c7o.janeway.replit.dev';
+  const replitDomain = '279715a2-d93e-4035-87a5-4c34ba601419-00-9khslj3a2c7o.janeway.replit.dev';
   
   if (replitDomain && !replitDomain.includes('localhost')) {
     return `https://${replitDomain}`;

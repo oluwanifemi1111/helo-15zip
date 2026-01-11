@@ -147,13 +147,6 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'AfroConnect API is running' });
 });
 
-// DEBUG: Log all registered routes
-app._router.stack.forEach(function(r){
-  if (r.route && r.route.path){
-    console.log(`[ROUTE] Registered: ${Object.keys(r.route.methods)} ${r.route.path}`);
-  }
-});
-
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/match', matchRoutes);

@@ -352,6 +352,12 @@ router.post('/reset-password', async (req, res) => {
     });
 
     if (!user) {
+      // Check if it's the right email but wrong OTP/expired
+      const checkUser = await User.findOne({ email: email.toLowerCase() });
+      if (!checkUser) {
+         return res.status(400).json({ success: false, message: 'User not found' });
+      }
+      
       return res.status(400).json({
         success: false,
         message: 'Invalid or expired verification code'

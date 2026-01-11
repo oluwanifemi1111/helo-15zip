@@ -291,19 +291,17 @@ const sendWelcomeEmail = async (email, userName) => {
 };
 
 // Send Password Reset Email
-const sendPasswordResetEmail = async (email, userName, resetToken) => {
+const sendPasswordResetEmail = async (email, userName, otpCode) => {
   try {
-    const resetLink = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
-    
     const mailOptions = {
       from: `"AfroConnect" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: '🔒 Reset Your AfroConnect Password',
-      html: getPasswordResetEmailTemplate(userName, resetLink)
+      html: getOTPEmailTemplate(userName, otpCode) // Reuse OTP template for consistency
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log('Password reset email sent:', info.messageId);
+    console.log('Password reset OTP email sent:', info.messageId);
     return { success: true, messageId: info.messageId };
   } catch (error) {
     console.error('Error sending password reset email:', error);
